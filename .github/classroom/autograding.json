@@ -1,0 +1,34 @@
+{
+  "tests": [
+    {
+      "name": "Student uses a valid WhatsApp Token",
+      "setup": "pip install -r requirements.txt",
+      "run": "pytest test_app.py::test_send_alert",
+      "input": "",
+      "output": "",
+      "comparison": "exact",
+      "timeout": 10,
+      "points": 13
+    },
+    {
+      "name": "Student uses the correct URL to send the WhatsApp message",
+      "setup": "pip install -r requirements.txt",
+      "run": " pytest test_app.py::test_send_alert",
+      "input": "",
+      "output": "",
+      "comparison": "exact",
+      "timeout": 10,
+      "points": 13
+    },
+    {
+      "name": "WhatsApp message successfully sent by the student",
+      "setup": "pip install -r requirements.txt",
+      "run": "pytest test_app.py::test_send_alert",
+      "input": "",
+      "output": "",
+      "comparison": "exact",
+      "timeout": 10,
+      "points": 14
+    }
+  ]
+}
