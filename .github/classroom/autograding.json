@@ -3,7 +3,7 @@
     {
       "name": "Student uses a valid WhatsApp Token",
       "setup": "pip install -r requirements.txt",
-      "run": "pytest test_app.py::test_send_alert",
+      "run": "pytest ./tests/valid_whatsapp_token.py::test_valid_whatsapp_token -p no:warnings",
       "input": "",
       "output": "",
       "comparison": "exact",
@@ -13,7 +13,7 @@
     {
       "name": "Student uses the correct URL to send the WhatsApp message",
       "setup": "pip install -r requirements.txt",
-      "run": " pytest test_app.py::test_send_alert",
+      "run": "pytest ./tests/correct_url.py::test_correct_url -p no:warnings",
       "input": "",
       "output": "",
       "comparison": "exact",
@@ -23,7 +23,7 @@
     {
       "name": "WhatsApp message successfully sent by the student",
       "setup": "pip install -r requirements.txt",
-      "run": "pytest test_app.py::test_send_alert",
+      "run": "pytest ./tests/message_sent_successfully.py::test_message_sent_successfully -p no:warnings",
       "input": "",
       "output": "",
       "comparison": "exact",
