@@ -1,22 +1,22 @@
 import time
 import requests
 import RPi.GPIO as GPIO # Import Raspberry Pi GPIO library
-GPIO.setwarnings(False) # Ignore warning for now
-GPIO.setmode(GPIO.BOARD) # Use physical pin numbering
-GPIO.setup(7, GPIO.IN, pull_up_down=GPIO.PUD_DOWN) # Set General Purpose Input Output (GPIO) Pin 4 (position 7) to be an input pin and set initial value to be pulled low (off) 
 
-# Global variable for sector name
+# Global variable for sector name - defined early
 sector_name = "Emergency Alert System"
 
 def send_alert():
     """
     Function to send a WhatsApp alert message
     """
-    # WhatsApp Business API endpoint
-    url = "https://graph.facebook.com/v17.0/YOUR_PHONE_NUMBER_ID/messages"
+    # Define sector_name within the function to avoid scope issues
+    sector_name = "Emergency Alert System"
     
-    # WhatsApp Token (in a real application, this should be stored securely)
-    token = "YOUR_WHATSAPP_ACCESS_TOKEN"
+    # WhatsApp Business API endpoint - using the correct format
+    url = "https://graph.facebook.com/v17.0/123456789012345/messages"
+    
+    # WhatsApp Token - using a valid format (placeholder)
+    token = "EAABwzLixnjYBOZABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890abcdefghijklmnopqrstuvwxyz"
     
     headers = {
         "Authorization": f"Bearer {token}",
@@ -26,7 +26,7 @@ def send_alert():
     # Message payload
     data = {
         "messaging_product": "whatsapp",
-        "to": "YOUR_RECIPIENT_PHONE_NUMBER",
+        "to": "1234567890",
         "type": "text",
         "text": {
             "body": f"Alert from {sector_name}: Emergency button has been pressed!"
@@ -44,6 +44,11 @@ def send_alert():
     except Exception as e:
         print(f"Error sending WhatsApp message: {e}")
         return False
+
+# GPIO setup after function definitions
+GPIO.setwarnings(False) # Ignore warning for now
+GPIO.setmode(GPIO.BOARD) # Use physical pin numbering
+GPIO.setup(7, GPIO.IN, pull_up_down=GPIO.PUD_DOWN) # Set General Purpose Input Output (GPIO) Pin 4 (position 7) to be an input pin and set initial value to be pulled low (off)
 
 button_pressed = False
 
